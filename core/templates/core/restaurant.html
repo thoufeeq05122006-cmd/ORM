@@ -1,0 +1,26 @@
+{% extends 'core/base.html' %}
+{% block title %}{{ restaurant.name }}{% endblock %}
+{% block content %}
+<div class="panel"><h1 style="margin:0">{{ restaurant.name }}</h1>
+  <div class="muted">{{ restaurant.cuisine }} · {{ restaurant.city }} · {{ restaurant.delivery_time }} mins · ₹{{ restaurant.delivery_fee }} delivery</div>
+  <p><span class="rating {% if not restaurant.avg_rating %}none{% endif %}">{{ restaurant.avg_rating }} ★</span>
+  <a class="chip" href="?veg=1">Veg only</a> <a class="chip" href="?">All</a></p></div>
+{% for cat, items in grouped.items %}
+  <h2>{{ cat }}</h2>
+  {% for it in items %}
+  <div class="menu-item"><div>
+    <span class="{% if it.is_veg %}veg{% else %}nonveg{% endif %}"></span><b>{{ it.name }}</b>
+    <div class="muted">₹{{ it.price }} {{ it.description }}</div></div>
+    {% if restaurant.is_open %}<button class="btn" onclick="addToCart({{ it.id }}, '{{ it.name|escapejs }}')">ADD +</button>{% else %}<span class="muted">Closed</span>{% endif %}
+  </div>{% endfor %}
+{% empty %}<p class="muted">No menu items.</p>{% endfor %}
+
+<h2>Reviews</h2>
+{% if user.is_authenticated %}
+<form method="post" action="{% url 'add_review' restaurant.pk %}" class="panel stack">{% csrf_token %}
+  <select name="rating"><option value="5">5 ★</option><option value="4">4 ★</option><option value="3">3 ★</option><option value="2">2 ★</option><option value="1">1 ★</option></select>
+  <input name="comment" placeholder="Write a short review"><button class="btn">Submit review</button></form>
+{% endif %}
+{% for rv in reviews %}<div class="panel"><b>{{ rv.user.username }}</b> <span class="rating">{{ rv.rating }} ★</span><div class="muted">{{ rv.comment }}</div></div>
+{% empty %}<p class="muted">No reviews yet.</p>{% endfor %}
+{% endblock %}

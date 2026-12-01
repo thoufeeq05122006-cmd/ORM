@@ -1,0 +1,7 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h1>Login</h1>
+<form method="post" class="panel stack" style="max-width:420px">{% csrf_token %}
+  {{ form.as_p }}<button class="btn">Login</button>
+  <p class="muted">Demo user: demo / demo12345 (after running seed_data)</p></form>
+{% endblock %}

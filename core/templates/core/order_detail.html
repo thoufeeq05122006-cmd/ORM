@@ -1,0 +1,19 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h1>Order #{{ order.pk }} — {{ order.restaurant.name }}</h1>
+<div class="panel">
+  <h3 id="status-label">{{ order.get_status_display }}</h3>
+  <div class="track"><div id="bar" style="width:{{ order.progress }}%"></div></div>
+  <div class="steps"><span id="s-PLACED">Placed</span><span id="s-PREPARING">Preparing</span><span id="s-OUT_FOR_DELIVERY">Out for delivery</span><span id="s-DELIVERED">Delivered</span></div>
+  {% if order.partner %}<p class="muted">Delivery partner: <b>{{ order.partner.name }}</b> ({{ order.partner.phone }})</p>{% endif %}
+  <p class="muted">Update the status from the admin panel (/admin) and watch this page change live.</p>
+</div>
+<div class="panel">
+  {% for l in lines %}<div class="row"><span>{{ l.item.name }} × {{ l.quantity }}</span><span>₹{{ l.line_total }}</span></div>{% endfor %}
+  <div class="row"><span>Delivery fee</span><span>₹{{ order.delivery_fee }}</span></div>
+  <div class="row total"><span>Total ({{ order.get_payment_method_display }})</span><span>₹{{ order.total }}</span></div>
+  <p class="muted">Deliver to: {{ order.address }} · {{ order.phone }}</p>
+</div>
+{% if order.status == 'PLACED' %}<form method="post" action="{% url 'order_cancel' order.pk %}">{% csrf_token %}<button class="btn light">Cancel order</button></form>{% endif %}
+{% endblock %}
+{% block scripts %}{% if order.status != 'DELIVERED' and order.status != 'CANCELLED' %}<script>trackOrder({{ order.pk }})</script>{% endif %}{% endblock %}
