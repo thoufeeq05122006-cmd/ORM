@@ -1,0 +1,18 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h1>Your Cart{% if cart.restaurant %} — {{ cart.restaurant.name }}{% endif %}</h1>
+{% if lines %}
+<div class="panel">
+{% for l in lines %}
+  <div class="row" id="row{{ l.item.id }}"><div><b>{{ l.item.name }}</b><div class="muted">₹{{ l.item.price }} each</div></div>
+    <div class="qty"><button onclick="updateCart({{ l.item.id }},'dec')">−</button><span id="q{{ l.item.id }}">{{ l.quantity }}</span><button onclick="updateCart({{ l.item.id }},'inc')">+</button></div>
+    <div id="line{{ l.item.id }}">₹{{ l.line_total }}</div>
+    <button class="btn light" onclick="updateCart({{ l.item.id }},'remove')">Remove</button></div>
+{% endfor %}
+  <div class="row"><span>Subtotal</span><span id="subtotal">₹{{ cart.subtotal }}</span></div>
+  <div class="row"><span>Delivery fee</span><span id="fee">₹{{ fee }}</span></div>
+  <div class="row total"><span>Total</span><span id="total">₹{{ total }}</span></div>
+</div>
+<a class="btn" href="{% url 'checkout' %}">Proceed to Checkout</a>
+{% else %}<p class="muted">Your cart is empty. <a href="{% url 'home' %}" style="color:var(--red)">Browse restaurants</a></p>{% endif %}
+{% endblock %}

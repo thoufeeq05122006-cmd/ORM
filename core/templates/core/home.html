@@ -1,0 +1,21 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<div class="hero"><h1>Hungry? Order from the best restaurants</h1>
+  <div>Fresh data is loaded live from the database through Django ORM.</div>
+  <input id="search" placeholder="Search restaurants, cuisines or dishes..." autocomplete="off"></div>
+<div class="filters">
+  <span class="chip" id="vegonly">🟢 Pure Veg</span>
+  {% for c in cuisines %}<span class="chip" data-cuisine="{{ c }}">{{ c }}</span>{% endfor %}
+  <select id="sort"><option value="">Sort: Relevance</option><option value="rating">Rating</option><option value="time">Delivery time</option></select>
+</div>
+<div class="grid" id="grid">
+{% for r in restaurants %}
+  <a class="card" href="{% url 'restaurant_detail' r.pk %}">
+    <div class="img">{% if r.image_url %}<img src="{{ r.image_url }}" style="width:100%;height:100%;object-fit:cover">{% else %}🍽️{% endif %}</div>
+    <div class="body"><div style="display:flex;justify-content:space-between"><h3>{{ r.name }}</h3>
+      <span class="rating {% if not r.review_count %}none{% endif %}">{% if r.review_count %}{{ r.rating|floatformat:1 }} ★{% else %}New{% endif %}</span></div>
+      <div class="muted">{{ r.cuisine }}{% if r.is_veg %} · Pure Veg{% endif %}</div>
+      <div class="muted">{{ r.delivery_time }} mins · ₹{{ r.delivery_fee }} delivery{% if not r.is_open %} · <b style="color:#b3261e">Closed</b>{% endif %}</div></div></a>
+{% empty %}<p class="muted">No restaurants yet. Run <code>python manage.py seed_data</code>.</p>{% endfor %}
+</div>
+{% endblock %}

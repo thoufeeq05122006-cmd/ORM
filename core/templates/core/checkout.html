@@ -1,0 +1,12 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h1>Checkout</h1>
+<form method="post" class="panel stack">{% csrf_token %}
+  <label>Delivery address</label><textarea name="address" rows="3" required></textarea>
+  <label>Phone</label><input name="phone" required pattern="[0-9]{10}" placeholder="10-digit mobile number">
+  <label>Payment method</label>
+  <select name="payment_method"><option value="COD">Cash on Delivery</option><option value="UPI">UPI</option><option value="CARD">Card</option></select>
+  <div class="row total"><span>Amount payable</span><span>₹{{ total }}</span></div>
+  <button class="btn">Place Order</button>
+</form>
+{% endblock %}
