@@ -49,8 +49,10 @@ class CarAdmin(admin.ModelAdmin):
 ```
 
 # OUTPUT
-![alt text](<Screenshot 2026-12-01 140755.png>)
-![alt text](<Screenshot 2026-12-01 140822.png>)
+<img width="1490" height="749" alt="Screenshot 2026-12-12 192813" src="https://github.com/user-attachments/assets/63edb913-44a1-4306-978b-028d5e04f98e" />
+
+
+
 ![alt text](<Screenshot 2026-12-01 141315.png>)
 
 
